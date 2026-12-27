@@ -92,7 +92,7 @@ Mongo Express can now be started on demand using the `ddev mongo-express` comman
 
 ## Without `ddev-router`
 
-If `ddev-router` is in `omit_containers`, the add-on publishes Mongo Express on `http://127.0.0.1:9091`, so only your own machine can reach it.
+If `ddev-router` is in `omit_containers`, the add-on publishes Mongo Express on `127.0.0.1:9091`, so only your own machine can reach it.
 
 To reach it from other machines, or with a remote Docker host, let the project's ports listen on all interfaces. Mongo Express gives access to the database without a login, so do this only on a network you trust:
 
