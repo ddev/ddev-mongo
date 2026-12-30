@@ -14,8 +14,7 @@ services:
         target: "/data/configdb"
         volume:
           nocopy: true
-      - ".:/mnt/ddev_config"
-      - "ddev-global-cache:/mnt/ddev-global-cache"
+      - ".:/mnt/ddev_config:ro"
     restart: "no"
     expose:
       - "27017"
