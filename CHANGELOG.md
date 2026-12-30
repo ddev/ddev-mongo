@@ -12,6 +12,18 @@ yaml` file, along with all files specified under `project_files` within `install
 
 ---
 
+## [v2.5.0](https://github.com/ddev/ddev-mongo/releases/tag/v2.5.0) - 2026-12-30
+[_Compare with previous release_](https://github.com/ddev/ddev-mongo/compare/v2.4.0...v2.5.0)
+
+### Changed
+
+- Mount `.ddev` read-only in the `mongo` container, so it can't change your `.ddev` configuration, including hooks that run on your machine
+- Stop mounting `ddev-global-cache`, which MongoDB doesn't use and which holds the key of the mkcert certificate authority. With DDEV older than v1.25.6, your own global custom commands for the `mongo` service stop working until you upgrade DDEV
+- Without `ddev-router`, Mongo Express listens only on `127.0.0.1:9091`. To open it from another machine, or to use a remote Docker host, see [the README](https://github.com/ddev/ddev-mongo#without-ddev-router)
+- Document that MongoDB 8 doesn't start on Linux kernel 6.19 through 7.0.13, see [#40](https://github.com/ddev/ddev-mongo/issues/40)
+
+---
+
 ## [v2.4.0](https://github.com/ddev/ddev-mongo/releases/tag/v2.4.0) - 2026-08-13
 [_Compare with previous release_](https://github.com/ddev/ddev-mongo/compare/v2.3.3...v2.4.0)
 
