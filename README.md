@@ -90,6 +90,18 @@ Mongo Express can now be started on demand using the `ddev mongo-express` comman
 - You can't define custom MongoDB configuration with this current setup.
 - You can't use `ddev import-db` to import to mongo.
 
+## Without `ddev-router`
+
+If `ddev-router` is in `omit_containers`, the add-on publishes Mongo Express on `127.0.0.1:9091`, so only your own machine can reach it.
+
+To reach it from other machines, or with a remote Docker host, let the project's ports listen on all interfaces. Mongo Express gives access to the database without a login, so do this only on a network you trust:
+
+```bash
+ddev config --bind-all-interfaces
+ddev add-on get ddev/ddev-mongo
+ddev restart
+```
+
 ## Advanced Customization
 
 To change the Docker image:
